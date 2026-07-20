@@ -19,20 +19,36 @@ a{color:#e9d5a8;text-decoration:none}a:hover{color:#c9a96a}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#060a14}::-webkit-scrollbar-thumb{background:#1a2742;border-radius:99px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(10px);opacity:.25}}
+.menu-btn{display:none;background:none;border:none;color:#e9d5a8;padding:6px;cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:flex!important}
+  .nav-links{display:none!important}
+  .nav-links.open{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important;position:absolute!important;top:100%;left:0;right:0;background:rgba(6,10,20,.98);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,169,106,.14);padding:8px clamp(24px,4vw,48px) 28px;max-height:calc(100vh - 73px);overflow-y:auto}
+  .nav-links.open>a{display:block;width:100%;box-sizing:border-box;padding:14px 0;border-bottom:1px solid rgba(201,169,106,.14)}
+  .nav-links.open>button{margin:14px 0 4px}
+}
 </style>
 </helmet>
 <div data-screen-label="Lee Niang site" style="background:#060a14;min-height:100vh">
 <header style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,10,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,169,106,.14)">
-  <nav style="max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(24px,4vw,48px)">
-    <a href="#top" style="display:flex;align-items:center;gap:14px;color:#e9d5a8">
+  <nav style="position:relative;max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(24px,4vw,48px)">
+    <a href="#top" onClick="{{ closeMenu }}" style="display:flex;align-items:center;gap:14px;color:#e9d5a8">
       <img src="assets/logo.png" alt="Lee Niang seal logo" style="display:block;height:44px;width:auto">
       <span style="font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:28px;font-weight:500;letter-spacing:.06em">Lee Niang</span>
     </a>
-    <div style="display:flex;align-items:center;gap:36px">
+    <button class="menu-btn" onClick="{{ toggleMenu }}" aria-label="{{ menuBtnLabel }}">
+      <sc-if value="{{ menuOpen }}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </sc-if>
+      <sc-if value="{{ !menuOpen }}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </sc-if>
+    </button>
+    <div class="{{ navClass }}" style="display:flex;align-items:center;gap:36px">
       <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="5">
-        <a href="{{ l.href }}" style="font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,240,226,.96)" style-hover="color:#c9a96a">{{ l.label }}</a>
+        <a href="{{ l.href }}" onClick="{{ closeMenu }}" style="font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,240,226,.96)" style-hover="color:#c9a96a">{{ l.label }}</a>
       </sc-for>
-      <a href="https://wa.me/601158602913" style="border:1px solid rgba(201,169,106,.4);border-radius:999px;padding:9px 24px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e9d5a8;transition:border-color .4s,color .4s" style-hover="border-color:rgba(201,169,106,.85);color:#faf6ec">{{ t.preorder }}</a>
+      <a href="https://wa.me/601158602913" onClick="{{ closeMenu }}" style="border:1px solid rgba(201,169,106,.4);border-radius:999px;padding:9px 24px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e9d5a8;transition:border-color .4s,color .4s" style-hover="border-color:rgba(201,169,106,.85);color:#faf6ec">{{ t.preorder }}</a>
       <button onClick="{{ toggleLang }}" aria-label="Switch language" style="background:none;border:1px solid rgba(201,169,106,.55);border-radius:999px;padding:9px 20px;font-family:'Jost','Noto Serif SC',sans-serif;font-size:12px;letter-spacing:.14em;color:#d9bd85;cursor:pointer;transition:background .4s,color .4s" style-hover="background:#c9a96a;color:#060a14">{{ langButton }}</button>
     </div>
   </nav>
@@ -235,7 +251,7 @@ a{color:#e9d5a8;text-decoration:none}a:hover{color:#c9a96a}
   &quot;grain&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Texture&quot;}
 }">
 class Component extends DCLogic {
-  state = { lang: (typeof localStorage !== "undefined" && localStorage.getItem("ln-lang")) || "en" };
+  state = { lang: (typeof localStorage !== "undefined" && localStorage.getItem("ln-lang")) || "en", menuOpen: false };
   renderVals() {
     const lang = this.state.lang;
     const heroVideo = this.props.heroVideo ?? true;
@@ -391,6 +407,11 @@ class Component extends DCLogic {
         try { localStorage.setItem("ln-lang", next); } catch (e) {}
         this.setState({ lang: next });
       },
+      menuOpen: this.state.menuOpen,
+      menuBtnLabel: this.state.menuOpen ? "Close menu" : "Open menu",
+      navClass: "nav-links" + (this.state.menuOpen ? " open" : ""),
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
     };
   }
 }
