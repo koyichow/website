@@ -416,5 +416,31 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script>
+(function () {
+  function forcePlay(video) {
+    try { video.muted = true; video.defaultMuted = true; } catch (e) {}
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function findAndBind() {
+    var video = document.querySelector('#top video');
+    if (!video || video.__autoplayBound) return;
+    video.__autoplayBound = true;
+    forcePlay(video);
+    video.addEventListener('loadedmetadata', function () { forcePlay(video); });
+    var retry = function () {
+      forcePlay(video);
+      document.removeEventListener('touchstart', retry);
+      document.removeEventListener('click', retry);
+    };
+    document.addEventListener('touchstart', retry, { once: true, passive: true });
+    document.addEventListener('click', retry, { once: true });
+  }
+  findAndBind();
+  var mo = new MutationObserver(findAndBind);
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
