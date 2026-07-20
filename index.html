@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@200;300;400;500&amp;family=Noto+Serif+SC:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#060a14;color:#faf6ec;font-family:'Jost','Noto Serif SC',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#e9d5a8;text-decoration:none}a:hover{color:#c9a96a}
+::selection{background:#c9a96a;color:#060a14}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#060a14}::-webkit-scrollbar-thumb{background:#1a2742;border-radius:99px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(10px);opacity:.25}}
+</style>
+</helmet>
+<div data-screen-label="Lee Niang site" style="background:#060a14;min-height:100vh">
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,10,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,169,106,.14)">
+  <nav style="max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(24px,4vw,48px)">
+    <a href="#top" style="display:flex;align-items:center;gap:14px;color:#e9d5a8">
+      <img src="assets/logo.png" alt="Lee Niang seal logo" style="display:block;height:44px;width:auto">
+      <span style="font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:28px;font-weight:500;letter-spacing:.06em">Lee Niang</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:36px">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="5">
+        <a href="{{ l.href }}" style="font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,240,226,.96)" style-hover="color:#c9a96a">{{ l.label }}</a>
+      </sc-for>
+      <a href="https://wa.me/601158602913" style="border:1px solid rgba(201,169,106,.4);border-radius:999px;padding:9px 24px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#e9d5a8;transition:border-color .4s,color .4s" style-hover="border-color:rgba(201,169,106,.85);color:#faf6ec">{{ t.preorder }}</a>
+      <button onClick="{{ toggleLang }}" aria-label="Switch language" style="background:none;border:1px solid rgba(201,169,106,.55);border-radius:999px;padding:9px 20px;font-family:'Jost','Noto Serif SC',sans-serif;font-size:12px;letter-spacing:.14em;color:#d9bd85;cursor:pointer;transition:background .4s,color .4s" style-hover="background:#c9a96a;color:#060a14">{{ langButton }}</button>
+    </div>
+  </nav>
+</header>
+
+<section id="top" data-screen-label="Hero — The Full Assortment" style="position:relative;height:100vh;overflow:hidden">
+  <sc-if value="{{ heroVideo }}" hint-placeholder-val="{{ true }}">
+    <video src="uploads/website/public/video/hero.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+  </sc-if>
+  <sc-if value="{{ heroStill }}" hint-placeholder-val="{{ false }}">
+    <img src="uploads/website/public/img/gift-set.jpg" alt="Lee Niang mooncake gift set" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  </sc-if>
+  <div style="position:absolute;inset:0;background:rgba(6,10,20,.5)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,10,20,.6) 0%,rgba(6,10,20,0) 40%,#060a14 100%)"></div>
+  <div style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:97px 24px 24px;box-sizing:border-box">
+    <img src="assets/logo.png" alt="Lee Niang seal logo" style="display:block;height:clamp(96px,12vh,150px);width:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.45));animation:fadeUp 1.1s cubic-bezier(.22,1,.36,1) .25s both">
+    <p style="margin:30px 0 0;font-size:12px;font-weight:300;letter-spacing:.5em;text-transform:uppercase;color:#d9bd85;animation:fadeUp 1.1s cubic-bezier(.22,1,.36,1) .4s both">{{ t.heroKicker }}</p>
+    <h1 style="margin:26px 0 0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:300;font-size:clamp(44px,6vw,88px);letter-spacing:.06em;line-height:1.15;color:#faf6ec;animation:fadeUp 1.1s cubic-bezier(.22,1,.36,1) .55s both">{{ t.heroTitle }}</h1>
+    <span style="display:block;width:52px;height:1px;background:rgba(201,169,106,.6);margin:30px 0 0;animation:fadeUp 1.1s cubic-bezier(.22,1,.36,1) .65s both"></span>
+    <p style="margin:28px 0 0;max-width:640px;font-size:14px;font-weight:400;letter-spacing:.1em;line-height:2;color:rgba(240,225,192,.97);animation:fadeUp 1.1s cubic-bezier(.22,1,.36,1) .75s both">{{ t.heroSub }}</p>
+  </div>
+</section>
+
+<section id="heritage" data-screen-label="Rooted In Heritage" style="padding:clamp(90px,10vw,140px) clamp(24px,4vw,48px) 0">
+  <div style="max-width:1240px;margin:0 auto">
+    <span style="display:inline-block;border:1px solid rgba(201,169,106,.5);padding:9px 18px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#d9bd85">{{ t.heritageBadge }}</span>
+    <h2 style="margin:26px 0 0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:400;font-size:clamp(34px,3.4vw,48px);letter-spacing:.04em;color:#faf6ec">{{ t.heritageTitle }}</h2>
+    <span style="display:block;width:48px;height:1px;background:rgba(201,169,106,.6);margin:18px 0 0"></span>
+    <p style="margin:22px 0 0;font-size:14px;font-weight:400;letter-spacing:.08em;line-height:2;color:rgba(232,223,203,.95)">{{ t.heritageSub }}</p>
+    <div style="margin-top:34px;border:1px solid rgba(201,169,106,.45)">
+      <img src="uploads/ChatGPT Image Jul 19, 2026, 06_20_31 PM.png" alt="Eight mooncakes on a wooden board, four cut open showing yolk centers" style="display:block;width:100%;aspect-ratio:1196/374;object-fit:cover;object-position:38% 51%">
+      <div style="padding:26px clamp(20px,2.5vw,32px) 30px;border-top:1px solid rgba(201,169,106,.45)">
+        <h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:.03em;color:#faf6ec">{{ t.heritageCardTitle }}</h3>
+        <p style="margin:12px 0 0;font-size:14px;font-weight:400;letter-spacing:.06em;line-height:1.9;color:rgba(228,205,158,.97)">{{ t.heritageCardDesc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="collection" data-screen-label="Collection — Classic Baked" style="padding:clamp(56px,6vw,80px) clamp(24px,4vw,48px) 0">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(24px,3vw,40px)">
+    <sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+      <article style="border:1px solid rgba(201,169,106,.45);display:flex;flex-direction:column">
+        <div style="overflow:hidden">
+          <img src="{{ p.img }}" alt="{{ p.name }}" style="display:block;width:100%;aspect-ratio:597/440;object-fit:cover;transition:transform 1.4s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.05)">
+        </div>
+        <div style="padding:26px clamp(20px,2.5vw,30px) 30px;border-top:1px solid rgba(201,169,106,.45)">
+          <p style="margin:0;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#c9a96a">{{ t.classicBaked }}</p>
+          <h3 style="margin:12px 0 0;font-size:clamp(19px,1.8vw,23px);font-weight:400;letter-spacing:.02em;color:#faf6ec">{{ p.name }}</h3>
+          <p style="margin:12px 0 0;font-size:14px;font-weight:400;letter-spacing:.05em;line-height:1.9;color:rgba(228,205,158,.97)">{{ p.desc }}</p>
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(201,169,106,.25);display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+            <p style="margin:0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:22px;font-weight:500;letter-spacing:.04em;color:#e9d5a8">{{ p.price }}</p>
+            <p style="margin:0;font-size:11px;font-weight:400;letter-spacing:.14em;color:rgba(220,210,188,.8)">{{ p.unit }}</p>
+          </div>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<section data-screen-label="Looking for a Gift Set" style="padding:clamp(80px,9vw,120px) 24px;text-align:center">
+  <h2 style="margin:0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:400;font-size:clamp(32px,3.4vw,48px);letter-spacing:.04em;color:#faf6ec">{{ t.giftSetTitle }}</h2>
+  <span style="display:block;width:48px;height:1px;background:rgba(201,169,106,.6);margin:22px auto 0"></span>
+  <p style="margin:24px 0 0;font-size:14px;font-weight:400;letter-spacing:.08em;line-height:2;color:rgba(232,223,203,.95)">{{ t.giftSetLine1 }}<br>{{ t.giftSetLine2 }}</p>
+</section>
+
+<section id="gifting" data-screen-label="Corporate Gifting — Gift with Intention" style="position:relative;overflow:hidden;background:#1a0508">
+  <img src="uploads/2252452556.webp" alt="Red pleated fans and velvet podium" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom">
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(20,4,7,.82) 0%,rgba(20,4,7,.4) 55%,rgba(20,4,7,.1) 100%)"></div>
+  <div style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(100px,12vw,170px) clamp(24px,4vw,48px)">
+    <p style="margin:0;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#d9bd85">{{ t.giftingKicker }}</p>
+    <h2 style="margin:30px 0 0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:300;font-size:clamp(40px,4.6vw,68px);letter-spacing:.06em;color:#faf6ec">{{ t.giftingTitle }}</h2>
+    <span style="display:block;width:48px;height:1px;background:rgba(201,169,106,.6);margin:32px 0 0"></span>
+    <p style="margin:30px 0 0;max-width:440px;font-size:14px;font-weight:400;letter-spacing:.06em;line-height:2;color:rgba(240,225,192,.97)">{{ t.giftingSub }}</p>
+  </div>
+</section>
+
+<section data-screen-label="Premium Gift Set — New Expressions" style="padding:clamp(90px,10vw,140px) clamp(24px,4vw,48px) 0">
+  <div style="max-width:1240px;margin:0 auto">
+    <span style="display:inline-block;border:1px solid rgba(201,169,106,.5);padding:9px 18px;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#d9bd85">{{ t.premiumBadge }}</span>
+    <h2 style="margin:26px 0 0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:400;font-size:clamp(34px,3.4vw,48px);letter-spacing:.04em;color:#faf6ec">{{ t.premiumTitle }}</h2>
+    <span style="display:block;width:48px;height:1px;background:rgba(201,169,106,.6);margin:18px 0 0"></span>
+    <p style="margin:22px 0 0;max-width:560px;font-size:14px;font-weight:400;letter-spacing:.08em;line-height:1.9;color:rgba(232,223,203,.95)">{{ t.premiumSub }}</p>
+    <div style="margin-top:34px;border:1px solid rgba(201,169,106,.45)">
+      <img src="uploads/gettyimages-2254838066-2048x2048.jpg" alt="Red lacquer gift boxes with mooncakes, macadamias and cashews" style="display:block;width:100%;aspect-ratio:1212/350;object-fit:cover;object-position:center 62%">
+      <div style="padding:26px clamp(20px,2.5vw,32px) 30px;border-top:1px solid rgba(201,169,106,.45)">
+        <h3 style="margin:0;font-size:22px;font-weight:400;letter-spacing:.03em;color:#faf6ec">{{ t.elegantTitle }}</h3>
+        <p style="margin:12px 0 0;font-size:14px;font-weight:400;letter-spacing:.06em;line-height:1.9;color:rgba(228,205,158,.97)">{{ t.elegantDesc }}</p>
+      </div>
+    </div>
+    <div style="margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(24px,3vw,40px)">
+      <sc-for list="{{ giftCards }}" as="g" hint-placeholder-count="2">
+        <article style="border:1px solid rgba(201,169,106,.45);display:flex;flex-direction:column">
+          <div style="overflow:hidden">
+            <img src="{{ g.img }}" alt="{{ g.name }}" style="display:block;width:100%;aspect-ratio:598/500;object-fit:cover;transition:transform 1.4s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.05)">
+          </div>
+          <div style="padding:26px clamp(20px,2.5vw,30px) 30px;border-top:1px solid rgba(201,169,106,.45)">
+            <h3 style="margin:0;font-size:clamp(19px,1.8vw,23px);font-weight:400;letter-spacing:.02em;color:#faf6ec">{{ g.name }}</h3>
+            <p style="margin:12px 0 0;font-size:14px;font-weight:400;letter-spacing:.05em;line-height:1.9;color:rgba(228,205,158,.97)">{{ g.desc }}</p>
+            <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(201,169,106,.25);display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+              <p style="margin:0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:22px;font-weight:500;letter-spacing:.04em;color:#e9d5a8">{{ g.price }}</p>
+              <p style="margin:0;font-size:11px;font-weight:400;letter-spacing:.14em;color:rgba(220,210,188,.8)">{{ g.unit }}</p>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-screen-label="About Us — Value Proposition" style="position:relative;overflow:hidden;margin-top:clamp(90px,10vw,140px)">
+  <img src="uploads/Wooden_box_with_six_mooncakes_202607191357-142d948a.jpeg" alt="Wooden box of six mooncakes with red paper fan" style="position:absolute;top:0;right:0;width:72%;height:100%;object-fit:cover;object-position:center 55%;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 38%);mask-image:linear-gradient(to right,transparent 0%,#000 38%)">
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(12,10,6,.55) 30%,rgba(12,10,6,.42) 60%,rgba(12,10,6,.25) 100%)"></div>
+  <div style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(90px,10vw,140px) clamp(24px,4vw,48px)">
+    <p style="margin:0;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#d9bd85">{{ t.aboutKicker }}</p>
+    <h2 style="margin:26px 0 0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:400;font-size:clamp(34px,3.6vw,52px);letter-spacing:.04em;color:#faf6ec">{{ t.aboutTitle }}</h2>
+    <span style="display:block;width:48px;height:1px;background:rgba(201,169,106,.6);margin:20px 0 0"></span>
+    <p style="margin:26px 0 0;max-width:480px;font-size:14px;font-weight:400;letter-spacing:.06em;line-height:2;color:rgba(240,225,192,.97)">{{ t.aboutSub }}</p>
+    <div style="margin-top:44px;display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;align-items:center;gap:26px">
+        <span style="width:58px;height:58px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,169,106,.6);border-radius:999px;color:#d9bd85"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.6 2.6L16 9.5"></path></svg></span>
+        <p style="margin:0;font-size:19px;font-weight:300;letter-spacing:.04em;color:#f2ead9">{{ t.valueQuality }}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:26px">
+        <span style="width:58px;height:58px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,169,106,.6);border-radius:999px;color:#d9bd85"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v6M10.5 4v6M9.25 10v10M14.5 4c-1 1.5-1 4.5 0 6v10M14.5 10c1.5-1 2.5-3.8 1.5-6"></path></svg></span>
+        <p style="margin:0;font-size:19px;font-weight:300;letter-spacing:.04em;color:#f2ead9">{{ t.valueAfford }}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:26px">
+        <span style="width:58px;height:58px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid rgba(201,169,106,.6);border-radius:999px;color:#d9bd85"><span style="font-size:8px;letter-spacing:.18em;line-height:1.3;text-align:center">HAND<br>MADE</span></span>
+        <p style="margin:0;font-size:19px;font-weight:300;letter-spacing:.04em;color:#f2ead9">{{ t.valueCraft }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story" data-screen-label="Our Story — Born from a Craving for Better" style="position:relative;overflow:hidden;padding:clamp(90px,10vw,140px) clamp(24px,4vw,48px)">
+  <div style="max-width:1240px;margin:0 auto;position:relative">
+    <p style="margin:0;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#d9bd85">{{ t.storyKicker }}</p>
+    <h2 style="margin:22px 0 0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:400;font-size:clamp(34px,3.6vw,52px);letter-spacing:.04em;color:#faf6ec">{{ t.storyTitle }}</h2>
+    <span style="display:block;width:48px;height:1px;background:rgba(201,169,106,.6);margin:20px 0 0"></span>
+    <sc-for list="{{ storyParas }}" as="s" hint-placeholder-count="4">
+      <p style="margin:28px 0 0;font-size:14.5px;font-weight:400;letter-spacing:.05em;line-height:2.1;text-align:justify;color:rgba(240,225,192,.97)">{{ s.text }}</p>
+    </sc-for>
+    <p style="margin:34px 0 0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-style:italic;font-size:clamp(19px,1.9vw,24px);line-height:1.7;color:#faf6ec">{{ t.storyClose1 }}<br>{{ t.storyClose2 }}</p>
+  </div>
+</section>
+
+<section id="contact" data-screen-label="Get in Touch — Reach Out to Us" style="position:relative;overflow:hidden">
+  <img src="assets/contact-hands.png" alt="Hands presenting a mooncake on a plate with jasmine" style="position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:center left">
+  <div style="position:absolute;inset:0;background:linear-gradient(to right,#0c0a06 36%,rgba(12,10,6,.78) 62%,rgba(12,10,6,.3) 100%)"></div>
+  <div style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(90px,10vw,140px) clamp(24px,4vw,48px)">
+    <p style="margin:0;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#d9bd85">{{ t.contactKicker }}</p>
+    <h2 style="margin:26px 0 0;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-weight:400;font-size:clamp(34px,3.6vw,52px);letter-spacing:.04em;color:#faf6ec">{{ t.contactTitle }}</h2>
+    <span style="display:block;width:48px;height:1px;background:rgba(201,169,106,.6);margin:20px 0 0"></span>
+    <p style="margin:26px 0 0;max-width:500px;font-size:14px;font-weight:400;letter-spacing:.06em;line-height:2;color:rgba(240,225,192,.97)">{{ t.contactSub }}</p>
+    <div style="margin-top:40px;display:flex;flex-direction:column;gap:26px">
+      <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="4">
+        <div style="display:flex;align-items:center;gap:22px">
+          <span style="width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,169,106,.55);color:#d9bd85">{{ c.icon }}</span>
+          <div>
+            <p style="margin:0;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(228,205,158,.95)">{{ c.label }}</p>
+            <p style="margin:5px 0 0;font-size:15px;font-weight:300;letter-spacing:.05em;color:#f2ead9">{{ c.value }}</p>
+            <sc-if value="{{ c.value2 }}" hint-placeholder-val="{{ false }}"><p style="margin:4px 0 0;font-size:15px;font-weight:300;letter-spacing:.05em;color:#f2ead9">{{ c.value2 }}</p></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:40px;max-width:640px;border:1px solid rgba(201,169,106,.55);background:rgba(58,44,10,.42);padding:22px 28px 26px">
+      <p style="margin:0;display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#d9bd85"><span style="font-size:15px">🗓</span>{{ t.seasonalTitle }}</p>
+      <p style="margin:12px 0 0;font-size:14px;font-weight:400;letter-spacing:.06em;line-height:1.9;color:rgba(240,225,192,.97)">{{ t.seasonalDesc }}</p>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer" style="position:relative;overflow:hidden;border-top:1px solid rgba(201,169,106,.15)">
+  <img src="assets/tea-gift.png" alt="Lee Niang mooncake and tea gift collection" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom">
+  <div style="position:absolute;inset:0;background:rgba(4,7,14,.9)"></div>
+  
+<div style="position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:clamp(80px,9vw,120px) clamp(24px,4vw,48px) 32px;display:flex;flex-direction:column;align-items:center">
+    <p style="margin:0;font-size:clamp(26px,3vw,40px);font-weight:400;letter-spacing:.42em;color:#d9bd85;text-align:center">LEE NIANG</p>
+    <p style="margin:22px 0 0;font-family:'Noto Serif SC',serif;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:.5em;color:#d9bd85">李 娘</p>
+    <p style="margin:24px 0 0;font-family:'Noto Serif SC',serif;font-size:14px;letter-spacing:.2em;color:rgba(228,205,158,.97)">以心制月，以爱相传</p>
+    <p style="margin:18px 0 0;font-size:14px;font-weight:400;letter-spacing:.12em;color:rgba(232,223,203,.9)">{{ t.footerTagline }}</p>
+    <div style="width:100%;margin-top:clamp(56px,6vw,80px);padding-top:24px;border-top:1px solid rgba(201,169,106,.25);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+      <p style="margin:0;font-size:12px;font-weight:300;letter-spacing:.08em;color:rgba(220,210,188,.8)">{{ t.footerCopyright }}</p>
+      <div style="display:flex;gap:34px;font-size:12px;font-weight:300;letter-spacing:.08em">
+        <a href="#top" style="color:rgba(230,220,198,.88)" style-hover="color:#c9a96a">{{ t.footerPrivacy }}</a>
+        <a href="#top" style="color:rgba(230,220,198,.88)" style-hover="color:#c9a96a">{{ t.footerTerms }}</a>
+      </div>
+    </div>
+  </div></footer>
+
+<sc-if value="{{ grain }}" hint-placeholder-val="{{ false }}">
+  <div aria-hidden="true" style="position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.035;background-image:url(&quot;data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;)"></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;heroVideo&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Hero&quot;},
+  &quot;grain&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Texture&quot;}
+}">
+class Component extends DCLogic {
+  state = { lang: (typeof localStorage !== "undefined" && localStorage.getItem("ln-lang")) || "en" };
+  renderVals() {
+    const lang = this.state.lang;
+    const heroVideo = this.props.heroVideo ?? true;
+    const EN = {
+      preorder: "Pre-order",
+      heroKicker: "Mid-Autumn Collection",
+      heroTitle: "The Full Assortment",
+      heroSub: "Every Lee Niang mooncake is made with natural ingredients, no artificial preservatives, and a deep respect for the craft.",
+      heritageBadge: "Crafted with Tradition, Inspired by Rich Flavors",
+      heritageTitle: "Rooted In Heritage",
+      heritageSub: "Time-honoured recipes reimagined with wholesome, natural ingredients — less sugar, more soul.",
+      heritageCardTitle: "Authentic Homemade Shanghai Mooncakes",
+      heritageCardDesc: "Discover Lee Niang's handcrafted mooncakes, made with less refined sugar and quality ingredients. Perfect for Mid-Autumn gifting, corporate gifts, and sharing with family and friends.",
+      classicBaked: "Classic Baked",
+      giftSetTitle: "Looking for a Gift Set?",
+      giftSetLine1: "All flavours are available in curated gift boxes of 6.",
+      giftSetLine2: "Custom assortments and corporate packaging available on request.",
+      giftingKicker: "Corporate Gifting",
+      giftingTitle: "Gift with Intention",
+      giftingSub: "Bespoke corporate gifting, custom packaging, and curated assortments for clients who deserve the finest.",
+      premiumBadge: "Premium Gift Set",
+      premiumTitle: "New Expressions",
+      premiumSub: "Lee Niang custom-made gift sets go beyond simple gifting. Designed with care to express sincerity, connection, and meaningful celebration.",
+      elegantTitle: "Elegant Gift Collections",
+      elegantDesc: "Lee Niang crafts custom-made gift sets that transcend simple gifting. Thoughtfully designed to convey sincerity, connection, and meaningful celebration.",
+      aboutKicker: "About Us",
+      aboutTitle: "Lee Niang's Value Proposition",
+      aboutSub: "Thoughtfully crafted with quality ingredients, every Lee Niang mooncake carries the warmth, reunion and the sincerity of heartfelt gifting.",
+      valueQuality: "High Quality",
+      valueAfford: "High Affordability",
+      valueCraft: "High Craftsmanship",
+      storyKicker: "Our Story",
+      storyTitle: "Born from a Craving for Better",
+      storyClose1: "Because we don't simply share mooncakes.",
+      storyClose2: "We share reunion. We share heartfelt appreciation.",
+      contactKicker: "Get in Touch",
+      contactTitle: "Reach Out to Us",
+      contactSub: "Whether you're placing a seasonal order, enquiring about corporate gifting, or simply want to know more — we'd love to hear from you.",
+      seasonalTitle: "Seasonal Orders",
+      seasonalDesc: "For Mid-Autumn orders, we recommend reaching out at least 3 or 4 weeks in advance to secure your preferred assortment.",
+      footerTagline: "Made with heart, shared with love.",
+      footerCopyright: "© Lee Niang 李娘. All rights reserved.",
+      footerPrivacy: "Privacy",
+      footerTerms: "Terms",
+    };
+    const ZH = {
+      preorder: "预订",
+      heroKicker: "中秋系列",
+      heroTitle: "中秋臻选全系列",
+      heroSub: "每一枚李娘月饼，皆以天然食材制作，不含人工防腐剂，怀着对手艺的敬意。",
+      heritageBadge: "承传统之艺，酿丰味之美",
+      heritageTitle: "植根传承",
+      heritageSub: "传统配方，以天然食材焕新演绎——少糖，更有灵魂。",
+      heritageCardTitle: "地道手工上海月饼",
+      heritageCardDesc: "李娘手工月饼，减少精制糖，只选优质食材。宜中秋馈赠、企业礼品，与家人朋友共享。",
+      classicBaked: "经典烘焙",
+      giftSetTitle: "想寻一份礼盒？",
+      giftSetLine1: "所有口味均备有六入精选礼盒。",
+      giftSetLine2: "可依需求定制组合与企业包装。",
+      giftingKicker: "企业礼赠",
+      giftingTitle: "以心相赠",
+      giftingSub: "定制企业礼赠、专属包装与精选组合，献给值得最好的客户。",
+      premiumBadge: "尊享礼盒",
+      premiumTitle: "心意新篇",
+      premiumSub: "李娘定制礼盒，超越简单馈赠。用心设计，传递诚意、联结与庆典的意义。",
+      elegantTitle: "雅致礼盒系列",
+      elegantDesc: "李娘匠心打造定制礼盒，用心传递诚意与联结，成就有意义的庆祝时刻。",
+      aboutKicker: "关于我们",
+      aboutTitle: "李娘的价值主张",
+      aboutSub: "以优质食材用心制作，每一枚李娘月饼都承载着温暖、团圆与真挚的馈赠心意。",
+      valueQuality: "高品质",
+      valueAfford: "高性价比",
+      valueCraft: "高工艺",
+      storyKicker: "品牌故事",
+      storyTitle: "源于对更好的渴望",
+      storyClose1: "因为我们分享的不只是月饼。",
+      storyClose2: "我们分享团圆，分享真挚的感恩。",
+      contactKicker: "联系我们",
+      contactTitle: "欢迎垂询",
+      contactSub: "无论是季节订购、企业礼赠咨询，或只是想了解更多——我们都乐意聆听。",
+      seasonalTitle: "季节订购",
+      seasonalDesc: "中秋订单建议提前三至四周联系，以确保您心仪的组合。",
+      footerTagline: "以心制月，以爱相传。",
+      footerCopyright: "© 李娘 Lee Niang。版权所有。",
+      footerPrivacy: "隐私",
+      footerTerms: "条款",
+    };
+    const t = lang === "zh" ? ZH : EN;
+    const navLinks = lang === "zh"
+      ? [{ label: "传承", href: "#heritage" }, { label: "系列", href: "#collection" }, { label: "礼赠", href: "#gifting" }, { label: "故事", href: "#story" }, { label: "联络", href: "#contact" }]
+      : [{ label: "Heritage", href: "#heritage" }, { label: "Collection", href: "#collection" }, { label: "Gifting", href: "#gifting" }, { label: "Story", href: "#story" }, { label: "Contact", href: "#contact" }];
+    const unit = lang === "zh" ? "每枚 · 85克" : "per piece · 85 g";
+    const products = (lang === "zh" ? [
+      { name: "单黄斑斓上海月饼", img: "assets/pandan.png", desc: "斑斓椰香与咸香蛋黄交融，甜咸平衡，回味悠长。" },
+      { name: "单黄白莲蓉上海月饼", img: "assets/white-lotus.png", desc: "酥松饼皮包裹细滑白莲蓉与咸蛋黄，甜与咸的和谐交响。" },
+      { name: "单黄豆沙上海月饼", img: "assets/red-bean.png", desc: "金黄酥皮，手工制作，绵密豆沙配咸蛋黄，豆沙爱好者的经典之选。" },
+      { name: "单黄黑芝麻上海月饼", img: "assets/black-sesame.png", desc: "竹炭酥皮包裹浓香黑芝麻与咸蛋黄，每一口皆是醇厚芝麻香。" },
+    ] : [
+      { name: "Single Yolk Pandan Shanghai Mooncake", img: "assets/pandan.png", desc: "Our Pandan Shanghai Mooncake combines aromatic pandan paste with a rich salted egg yolk, creating a perfectly balanced indulgence." },
+      { name: "Single Yolk White Lotus Shanghai Mooncake", img: "assets/white-lotus.png", desc: "Delicate flaky pastry embraces velvety white lotus paste and a rich single salted egg yolk, creating a harmonious blend of sweetness and savoury richness." },
+      { name: "Single Yolk Red Bean Shanghai Mooncake", img: "assets/red-bean.png", desc: "Golden, flaky, and handcrafted, our Red Bean Shanghai Mooncake is filled with smooth red bean paste and a rich salted egg yolk — a timeless delight for every red bean lover." },
+      { name: "Single Yolk Black Sesame Shanghai Mooncake", img: "assets/black-sesame.png", desc: "Wrapped in a delicate charcoal pastry, our handcrafted Black Sesame Shanghai Mooncake is filled with fragrant black sesame paste and a rich salted egg yolk, creating a rich, nutty indulgence in every bite." },
+    ]).map((p) => ({ ...p, price: "RM 12.90", unit }));
+    const giftCards = (lang === "zh" ? [
+      { name: "月饼茗茶礼盒", img: "assets/tea-gift.png", desc: "定制高级月饼与茗茶组合，为企业伙伴、客户与挚爱亲朋精心打造，融合传统、格调与心意。", price: "RM 88", unit: "每份礼盒" },
+      { name: "用心包装，美好分享", img: "assets/wrapped.png", desc: "每枚月饼皆配以专属精美礼盒，佐以普洱茗茶，传统、味道与感恩之情兼具。", price: "RM 88", unit: "每份礼盒" },
+    ] : [
+      { name: "Mooncake and Tea Gift Collection", img: "assets/tea-gift.png", desc: "Elevate your festive gifting with our customized premium mooncake and tea collections, thoughtfully crafted for corporate partners, clients, and loved ones. A perfect blend of tradition, sophistication, and personal touch.", price: "RM 88", unit: "per gift set" },
+      { name: "Thoughtfully Wrapped, Beautifully Shared", img: "assets/wrapped.png", desc: "Each mooncake is thoughtfully housed in its own premium gift box, and paired with a Pu Er Chinese tea collection, creating an elegant experience that blends tradition, taste, and heartfelt appreciation.", price: "RM 88", unit: "per gift set" },
+    ]);
+    const storyParas = (lang === "zh" ? [
+      "李娘，始于一位母亲的爱。",
+      "对创办人的母亲而言，中秋从来不只是月饼，而是回家。是久别数月后，一家人围坐同一张桌旁的静静期盼；是灯笼的柔光、满月下的欢笑，以及把月饼切成均等小块的简单仪式——因为每一块都代表着团圆、感恩与爱。这些，是她最珍视的时刻。",
+      "然而岁月流转，她发现市面上的月饼，难以映照她想与家人分享的那份用心。它们往往过甜、含人工防腐剂，所用食材配不上传统背后的真诚。她相信，以爱准备的礼物，也应当以细心制作。这份信念，成为李娘的初心。李娘不改变传统，而是选择致敬传统——以现代健康理念，用心重塑每一枚月饼。我们减少精制糖、不加人工防腐剂、只选优质食材，让天然风味绽放，同时留住世代珍爱的经典味道。",
+      "于我们而言，月饼不止是节庆美点。它是团圆的象征、感恩的表达，是一句无需多言的\u201c我在想你\u201d。每一个配方、每一份礼盒、每一处细节，都只为一个目的：帮助人们与所爱之人，庆祝生命中最有意义的时刻。李娘相信，最好的礼物不止悦人味蕾——它创造回忆、联结彼此，把真挚心意从一颗心传到另一颗心。",
+    ] : [
+      "Lee Niang began with a mother's love.",
+      "For the founder's mother, Mid-Autumn Festival was never just about mooncakes. It was about coming home. It was the quiet anticipation of family gathering around the same table after months apart. The gentle glow of lanterns, the laughter shared beneath the full moon, and the simple ritual of cutting a mooncake into equal slices because every piece represented togetherness, gratitude, and love. These were the moments she treasured most.",
+      "Yet as the years passed, she found herself searching for mooncakes that reflected the same care she wanted to share with her family. Too often, they were overly sweet, filled with artificial preservatives, and made with ingredients that did not match the sincerity behind the tradition. She believed a gift prepared with love should also be made with care. That belief became the inspiration behind Lee Niang. Rather than changing the tradition, Lee Niang set out to honour it — by thoughtfully reimagining every mooncake with modern wellness in mind. We carefully reduce refined sugar, avoid artificial preservatives, and select only quality ingredients, allowing the natural flavours to shine while preserving the timeless taste that generations have cherished.",
+      "To us, a mooncake is more than a festive delicacy. It is a symbol of reunion. A gesture of gratitude. A way of saying \"I'm thinking of you\" without needing many words. Every recipe, every gift box, and every detail is created with one purpose: to help people celebrate life's most meaningful moments with those they love. At Lee Niang, we believe the finest gifts do more than delight the palate — they create memories, strengthen connections, and carry heartfelt sentiments from one heart to another.",
+    ]).map((text) => ({ text }));
+    const svg = (paths, extra) => React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" },
+      ...paths.map((d, i) => React.createElement("path", { key: i, d })),
+      ...(extra || []));
+    const icons = {
+      whatsapp: React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "currentColor" },
+        React.createElement("path", { d: "M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4 0-.7.3-.2.2-.9.8-.9 2s.9 2.4 1 2.5c.1.2 1.7 2.7 4.2 3.8.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z" })),
+      pin: svg(["M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11Z"], [React.createElement("circle", { key: "c", cx: 12, cy: 10, r: 2.6 })]),
+      instagram: React.createElement("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" },
+        React.createElement("rect", { x: 3, y: 3, width: 18, height: 18, rx: 5 }),
+        React.createElement("circle", { cx: 12, cy: 12, r: 4.2 }),
+        React.createElement("circle", { cx: 17.2, cy: 6.8, r: 1.1, fill: "currentColor", stroke: "none" })),
+      clock: svg(["M12 7v5l3.2 1.8"], [React.createElement("circle", { key: "c", cx: 12, cy: 12, r: 9 })]),
+    };
+    const contacts = lang === "zh" ? [
+      { label: "WhatsApp 联络", value: "+60 11-5860 2913", value2: "+60 12-565 2308", icon: icons.whatsapp },
+      { label: "配送范围", value: "配送覆盖巴生谷与怡保", icon: icons.pin },
+      { label: "Instagram", value: "@leeniang.my", icon: icons.instagram },
+      { label: "回复时间", value: "我们通常在一至两个工作日内回复。", icon: icons.clock },
+    ] : [
+      { label: "WhatsApp", value: "+60 11-5860 2913", value2: "+60 12-565 2308", icon: icons.whatsapp },
+      { label: "Location", value: "Delivery within Klang Valley and Ipoh", icon: icons.pin },
+      { label: "Instagram", value: "@leeniang.my", icon: icons.instagram },
+      { label: "Response Time", value: "We typically respond within 1 — 2 business days.", icon: icons.clock },
+    ];
+    return {
+      t, navLinks, products, giftCards, storyParas, contacts,
+      heroVideo, heroStill: !heroVideo,
+      grain: this.props.grain ?? true,
+      langButton: lang === "zh" ? "EN" : "中文",
+      toggleLang: () => {
+        const next = lang === "zh" ? "en" : "zh";
+        try { localStorage.setItem("ln-lang", next); } catch (e) {}
+        this.setState({ lang: next });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
