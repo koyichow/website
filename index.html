@@ -138,7 +138,8 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
 .hero h1{font-size:clamp(42px,6.4vw,72px);line-height:1.08;margin:0 0 20px}
 .hero .lede{font-size:17px;margin-bottom:32px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px}
-.seal{width:38px;height:52px;flex:none}
+.seal{width:38px;height:52px;flex:none;object-fit:contain}
+.brand .seal{height:44px;width:auto}
 
 /* ---------- feature card (heritage / premium) ---------- */
 .feature{border:1px solid rgba(196,170,127,.5);margin-top:34px}
@@ -265,11 +266,7 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
 <header class="nav" id="top">
   <div class="wrap nav-in">
     <a class="brand" href="#top">
-      <svg class="seal" viewBox="0 0 38 52" aria-hidden="true">
-        <rect x="1" y="1" width="36" height="50" rx="17" fill="#9e1b22"/>
-        <text x="19" y="22" text-anchor="middle" font-family="Songti SC, serif" font-size="16" fill="#fff">李</text>
-        <text x="19" y="42" text-anchor="middle" font-family="Songti SC, serif" font-size="16" fill="#fff">娘</text>
-      </svg>
+      <img class="seal" src="assets/logo.png" alt="Lee Niang seal logo" width="38" height="52">
       <span class="brand-name">Lee Niang</span>
     </a>
     <ul class="nav-links" id="navLinks">
@@ -361,7 +358,7 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
         <div class="card-body">
           <p class="tag" data-zh="上海酥皮">Classic baked</p>
           <h3 data-zh="上海蛋黄莲蓉月饼">Shanghai Single Yolk Lotus Mooncake</h3>
-          <p data-zh="幼滑白莲蓉与咸香蛋黄的经典组合，包裹在金黄酥松的上海酥皮之中。">Savour the timeless combination of velvety lotus paste and rich salted egg yolk, wrapped in layers of golden Shanghai-style flaky pastry.</p>
+          <p data-zh="幼滑莲蓉与咸香蛋黄的经典组合，包裹在金黄酥松的上海酥皮之中。">Savour the timeless combination of velvety lotus paste and rich salted egg yolk, wrapped in layers of golden Shanghai-style flaky pastry.</p>
           <div class="meta"><span class="price">RM12.90 <span data-zh="／个">per piece</span></span><span class="weight">85 <span data-zh="克">gram</span></span></div>
         </div>
       </article>
