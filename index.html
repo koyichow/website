@@ -133,7 +133,9 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:76vh;display:flex;align-items:center;padding:120px 0 96px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:url("assets/heritage-banner.jpg") center/cover no-repeat;opacity:.42}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b1b1b 6%,rgba(27,27,27,.72) 52%,rgba(27,27,27,.86) 100%)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero-bg::after,.hero-video-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b1b1b 6%,rgba(27,27,27,.72) 52%,rgba(27,27,27,.86) 100%)}
+.hero-video-wrap{position:absolute;inset:0}
 .hero-in{position:relative;max-width:660px}
 .hero h1{font-size:clamp(42px,6.4vw,72px);line-height:1.08;margin:0 0 20px}
 .hero .lede{font-size:17px;margin-bottom:32px}
@@ -257,6 +259,7 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
   .card,.card-img img{transition:none}
+  .hero-video-wrap{display:none}
 }
 </style>
 </head>
@@ -285,6 +288,13 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-bg"></div>
+  <div class="hero-video-wrap">
+    <video class="hero-video" autoplay muted loop playsinline
+           poster="assets/heritage-banner.jpg"
+           aria-hidden="true">
+      <source src="uploads/website/public/video/hero.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="wrap hero-in">
     <p class="kicker" data-zh="马来西亚手工月饼 · 中秋礼盒">Handcrafted in Malaysia · Mid-Autumn 2026</p>
     <h1 data-zh="以心制月，以爱相传">A mooncake made the way it was meant to be</h1>
@@ -317,7 +327,7 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
 <section id="mooncakes" style="padding-top:0">
   <div class="wrap rv">
     <p class="kicker" data-zh="月饼系列">The range</p>
-    <h2 data-zh="十二款风味">Twelve flavours</h2>
+    <h2 data-zh="十二款经典风味">Twelve Classic flavours</h2>
     <div class="rule"></div>
     <p class="lede" data-zh="上海酥皮月饼、传统烤皮瓜子月饼，以及冰皮月饼——每一款都可自由搭配成六入礼盒。">Shanghai flaky pastry, traditional baked with melon seeds, and snow skin — every flavour can be mixed into a gift box of six.</p>
 
@@ -354,7 +364,7 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
       </article>
 
       <article class="card">
-        <div class="card-img"><img src="assets/p-shanghai-whitelotus.jpg" alt="Shanghai single yolk white lotus mooncake" loading="lazy"></div>
+        <div class="card-img"><img src="assets/p-shanghai-whitelotus.jpg" alt="Shanghai single yolk lotus mooncake" loading="lazy"></div>
         <div class="card-body">
           <p class="tag" data-zh="上海酥皮">Classic baked</p>
           <h3 data-zh="上海蛋黄莲蓉月饼">Shanghai Single Yolk Lotus Mooncake</h3>
@@ -395,7 +405,7 @@ h2{font-size:clamp(32px,4.6vw,48px);line-height:1.15;letter-spacing:.01em}
       </article>
 
       <article class="card">
-        <div class="card-img"><img src="assets/p-whitelotus-melon.jpg" alt="White lotus mooncake with melon seeds, stacked and cut" loading="lazy"></div>
+        <div class="card-img"><img src="assets/p-whitelotus-melon.jpg" alt="lotus mooncake with melon seeds, stacked and cut" loading="lazy"></div>
         <div class="card-body">
           <p class="tag" data-zh="传统烤皮">Classic baked</p>
           <h3 data-zh="莲蓉瓜子月饼">Lotus Mooncake with Melon Seeds</h3>
